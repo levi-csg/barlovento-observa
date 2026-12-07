@@ -1,0 +1,22 @@
+codigo,departamento,provincia,distrito,sector,latitud,longitud,altitud,estado
+BO-C-001,Lima,Lima,San Miguel,Costa Centro,-12.07,-77.1,32,Activo
+BO-C-002,,,,,,,,Pendiente
+BO-C-003,,,,Costa Centro,,,,Pendiente
+BO-C-004,,,,Costa Centro,,,,Pendiente
+BO-C-005,Lima,Lima,San Borja,Costa Centro,-12.11,-77.0,170,Pendiente
+BO-C-006,,,,,,,,Pendiente
+BO-C-007,,,,Costa Centro,,,,Pendiente
+BO-C-008,,,,Costa Centro,,,,Pendiente
+BO-C-009,Lima,Lima,Los Olivos,Costa Centro,-11.97,-77.08,87,Pendiente
+BO-C-010,,,,Costa Centro,,,,Pendiente
+BO-C-011,Lima,Lima,San Martín de Porres,Costa Centro,-12.02,-77.06,102,Pendiente
+BO-C-012,,,,Costa Centro,,,,Pendiente
+BO-C-013,Lima,Lima,Santa Rosa,Costa Centro,-11.79,-77.15,63,Pendiente
+BO-C-014,Lima,Lima,Villa Maria del Triunfo,Costa Centro,-12.17,-76.94,191,Pendiente
+BO-C-015,,,,Costa Centro,,,,Pendiente
+BO-C-016,,,,Costa Centro,,,,Pendiente
+BO-C-017,,,,Costa Centro,,,,Pendiente
+BO-C-018,,,,Costa Centro,,,,Pendiente
+BO-C-019,,,,Costa Centro,,,,Pendiente
+BO-C-020,Ancash,Huaraz,Independencia,Sierra Centro Oriental,-9.5,-77.54,2990,Pendiente
+BO-C-021,Pasco,Pasco,Chaupimarca ,Sierra Centro Oriental,-10.69,-76.26,4341,Activo

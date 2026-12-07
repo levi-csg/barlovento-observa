@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barlovento Observa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+  <div class="diag"></div>
+  <div class="logo"><img src="assets/logo-barlovento.png" alt="Barlovento — Clima y Geografía"></div>
+  <div class="brand">
+    <h1 id="appName">Barlovento Observa</h1>
+    <p>RED COMUNITARIA DE OBSERVACIÓN METEOROLÓGICA</p>
+  </div>
+  <div class="hdr-right">
+    <div class="d1" id="hdrLbl">Último día hidrológico cerrado</div>
+    <div class="d2" id="hdrDate">—</div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="grp">
+    <button class="fbtn" id="btnPeru" aria-pressed="true">Perú</button>
+    <button class="fbtn" id="depBtn" aria-pressed="false" style="min-width:190px"><span id="depLabel">Departamento</span><span class="car"></span></button>
+    <div class="dd-menu" id="depMenu" style="left:70px"></div>
+  </div>
+  <div class="grp sep">
+    <span class="tb-label">Sector</span>
+    <div class="grp" id="macBtns">
+      <button class="fbtn" data-m="Todos" aria-pressed="true">Todos</button>
+      <button class="fbtn" data-m="Costa" aria-pressed="false">Costa</button>
+      <button class="fbtn" data-m="Sierra" aria-pressed="false">Sierra</button>
+      <button class="fbtn" data-m="Selva" aria-pressed="false">Selva</button>
+    </div>
+    <div class="grp" id="secWrap" style="display:none">
+      <button class="ddb2" id="secBtn"><span id="secLabel">Toda la costa</span><span class="car"></span></button>
+      <div class="dd-menu" id="secMenu"></div>
+    </div>
+  </div>
+  <div class="dsel sep">
+    <span class="tb-label">Día</span>
+    <button id="dPrev" title="Día anterior">‹</button>
+    <input type="date" id="dInput">
+    <button id="dNext" title="Día siguiente">›</button>
+  </div>
+  <div class="tb-right">
+    <div class="chip">Estaciones <b id="chipN">—</b></div>
+    <div class="chip">Última carga <b id="chipLoad">—</b></div>
+  </div>
+</div>
+
+<div class="mbar">
+  <select id="mSec" aria-label="Sector climático"></select>
+  <select id="mDep" aria-label="Departamento"></select>
+  <div class="mday">
+    <button id="mPrev" aria-label="Día anterior">‹</button>
+    <label><span><small id="mDayLbl">Último cerrado</small><span id="mDayTxt">—</span></span><input type="date" id="mDate" aria-label="Elegir día"></label>
+    <button id="mNext" aria-label="Día siguiente">›</button>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="mapwrap" id="mapwrap">
+    <div id="map"></div>
+
+    <div class="ctrls">
+      <div class="cgroup">
+        <button class="cbtn" id="zIn" title="Acercar">+</button>
+        <button class="cbtn" id="zOut" title="Alejar">−</button>
+      </div>
+      <div class="cgroup"><button class="cbtn" id="geo" title="Mi ubicación"><span class="ic-loc"></span></button></div>
+      <div class="cgroup"><button class="cbtn" id="comp" title="Orientar al norte y volver a la vista nacional"><span class="ic-comp"><i></i>N</span></button></div>
+      <div class="cgroup">
+        <button class="cbtn" id="layBtn" title="Capas"><span class="ic-lay"><i></i><i></i></span></button>
+        <div class="lay-pop" id="layPop">
+          <h5>Mapa base</h5>
+          <div class="bsel" id="baseSel"><button data-b="sat" class="on">Satelital</button><button data-b="calles">Calles</button><button data-b="osm">Topográfico</button></div>
+          <h5>Límites administrativos</h5>
+          <label class="tg"><input type="checkbox" data-l="dep"><span class="bx"></span>Departamentos<span class="st" data-s="dep"></span></label>
+          <label class="tg"><input type="checkbox" data-l="prov"><span class="bx"></span>Provincias<span class="st" data-s="prov"></span></label>
+          <label class="tg"><input type="checkbox" data-l="dist"><span class="bx"></span>Distritos<span class="st" data-s="dist"></span></label>
+        </div>
+      </div>
+      <div class="cgroup m-only lgb"><button class="cbtn" id="lgBtn" title="Leyenda"><span class="ic-lg"><i style="background:#A6D6E3"></i><i style="background:#2A78A8"></i><i style="background:#1F4D86"></i></span></button></div>
+    </div>
+
+    <div class="legend" id="legend">
+      <h4>Precipitación 24 h</h4>
+      <div class="sub">Acumulado a las 07:00 h · milímetros</div>
+      <div class="ramp" id="ramp"></div>
+      <div class="ticks"><span style="left:0">0</span><span style="left:16.667%">2</span><span style="left:33.333%">10</span><span style="left:50%">25</span><span style="left:66.667%">50</span><span style="left:83.333%">80</span></div>
+      <div class="inames" id="inames"></div>
+      <hr>
+      <div class="lg-rows">
+        <div class="lg-row"><span class="sw-c" style="background:#fff;box-shadow:0 0 0 1px #9aa6ae"></span>0 mm</div>
+        <div class="lg-row"><span class="lg-t">T</span>Traza (0 mm)</div>
+        <div class="lg-row"><span class="sw-c" style="background:#9aa6ae;box-shadow:0 0 0 1.5px #e7ecef"></span>Sin dato</div>
+      </div>
+      <div class="lg-note" id="lgNote"></div>
+    </div>
+
+    <button class="fab" id="fab"><i></i>Resumen del día</button>
+
+    <div class="detail" id="detail">
+      <div class="grab" id="dGrab"><i></i></div>
+      <div class="dh" id="dHead"><div class="dg"></div>
+        <div class="nm" id="dName"></div>
+        <div class="code" id="dCode"></div>
+        <div class="sec" id="dSec"></div>
+        <div class="approx" id="dApprox"><i></i> </div>
+        <div class="hpp" id="dPP"></div>
+        <button class="x" id="dClose" title="Cerrar">×</button>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab act" data-t="0"><span class="lg">Datos y metadata</span><span class="sm">Datos</span></button>
+        <button class="tab" data-t="1">Histórico</button>
+      </div>
+      <div class="db" id="dBody"></div>
+    </div>
+  </div>
+
+  <aside id="aside">
+    <div class="grab" id="aGrab"><i></i></div>
+    <div class="as-head" id="aHead">
+      <h3>Resumen del día</h3>
+      <button class="as-toggle" id="asToggle" title="Plegar panel">›</button>
+    </div>
+    <div class="as-body">
+      <div class="scope" id="scope">Perú · todos los sectores</div>
+      <div class="kgrid">
+        <div class="kc"><div class="k">Reportando</div><div class="v" id="kObs">—</div><div class="s">con dato / registradas</div></div>
+        <div class="kc"><div class="k">Con lluvia</div><div class="v" id="kRain">—</div><div class="s">reportes con más de 0 mm</div></div>
+        <div class="kc"><div class="k">Máximo</div><div class="v" id="kMax">—</div><div class="s" id="kMaxS"></div></div>
+      </div>
+      <div class="kpi"><div class="dg"></div>
+        <div class="kseg" id="kSeg"><button data-k="dep" class="on">Departamento</button><button data-k="sec">Sector</button></div>
+        <div class="k" id="kTopLbl">Departamento con mayor acumulado</div><div class="v" id="kSec">—</div><div class="s" id="kSecS"></div></div>
+      <div class="acc open" data-a="dep"><button class="acc-h">Máximo 24 h por departamento<span class="chev"></span></button><div class="acc-b" id="depBars"></div></div>
+      <div class="acc" data-a="sec"><button class="acc-h">Máximo 24 h por sector<span class="chev"></span></button><div class="acc-b" id="bars"></div></div>
+      <div class="acc" data-a="rank"><button class="acc-h">Ranking del día<span class="chev"></span></button><div class="acc-b" id="rank"></div></div>
+      <div class="acc" data-a="serie"><button class="acc-h" id="serieTitle">Serie diaria<span class="chev"></span></button><div class="acc-b" id="trend"></div></div>
+      <div class="foot">Día hidrológico: lectura de 19:00 h más lectura de 07:00 h del día siguiente. Un día con una sola lectura se muestra como "Sin dato".
+      Datos crudos, sin control de calidad. Sectores climáticos según SENAMHI. Mapa: Esri, HERE, Garmin, OpenStreetMap. Imagen satelital: Esri, Maxar, Earthstar Geographics. Límites: INEI.</div>
+    </div>
+  </aside>
+</div>
+
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

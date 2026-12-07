@@ -1,0 +1,32 @@
+codigo,departamento,provincia,distrito,sector,latitud,longitud,altitud,estado
+BO-N-001,Piura,Sullana,Sullana,Costa Norte,,,,Retirado
+BO-N-002,Piura,Talara,La Brea- Negritos,Costa Norte,-4.65,-81.3,20,Retirado
+BO-N-003,Piura,Piura,26 de octubre,Costa Norte,-5.18,-80.6,5,Pendiente
+BO-N-004,Piura,Paita,Paita,Costa Norte,-5.09,-81.1,16,Activo
+BO-N-005,Lambayeque,Chiclayo,Monsefú,Costa Norte,-6.84,-79.9,11,Pendiente
+BO-N-006,,,,Costa Norte,,,,Retirado
+BO-N-007,,,,Costa Norte,,,,Activo
+BO-N-008,,,,Costa Norte,,,,Retirado
+BO-N-009,Piura,Piura,Castilla,Costa Norte,-5.19,-80.6,48,Activo
+BO-N-010,,,,Costa Norte,,,,Retirado
+BO-N-011,,,,Costa Norte,,,,Activo
+BO-N-012,,,,Costa Norte,,,,Retirado
+BO-N-013,Piura,Sullana,Sullana,Costa Norte,-4.91,-80.73,67,Activo
+BO-N-014,,,,,,,,Activo
+BO-N-015,,,,,,,,Retirado
+BO-N-016,,,,,,,,Activo
+BO-N-017,,,,,,,,Activo
+BO-N-018,,,,,,,,Retirado
+BO-N-019,,,,,,,,Retirado
+BO-N-027,Piura,Sullana,Sullana,Costa Norte,-4.85,-80.89,43,Pendiente
+BO-N-028,Piura,Sullana,Sullana,Costa Norte,-4.91,-80.67,78,Pendiente
+BO-N-029,Piura,Sullana,Sullana,Costa Norte,-4.9,-80.68,,Pendiente
+BO-N-030,Piura,Sullana,Sullana,Costa Norte,-4.89,-80.68,60,Pendiente
+BO-N-031,Piura,Sullana,Sullana,Costa Norte,-4.88,-80.71,55,Pendiente
+BO-N-032,Piura,Sullana,Sullana,Costa Norte,,,,Activo
+BO-N-033,Piura,Sullana,Sullana,Costa Norte,-4.91,-80.67,78,Pendiente
+BO-N-034,Piura,Sullana,Sullana,Costa Norte,-4.9,-80.69,68,Pendiente
+BO-N-035,,,,Costa Norte,,,,Pendiente
+BO-N-036,Piura,Sullana,Sullana,Costa Norte,-4.9,-80.71,79,Pendiente
+BO-N-037,Piura,Sullana,Sullana,Costa Norte,,,,Pendiente
+BO-N-038,Piura,Sullana,Sullana,Costa Norte,-4.9,-80.72,,Pendiente

@@ -1,0 +1,31 @@
+codigo,departamento,provincia,distrito,sector,latitud,longitud,altitud,estado
+BO-S-001,,,,Costa Sur,,,,Retirado
+BO-S-002,Ayacucho,Huanta,Huanta,Sierra Sur Occidental,-12.94,-74.25,2634,Pendiente
+BO-S-003,Puno,Puno,Puno,Sierra Sur Oriental,-15.82,-70.01,3840,Pendiente
+BO-S-004,,,,Sierra Sur Oriental,,,,Retirado
+BO-S-005,,,,Costa Sur,,,,Retirado
+BO-S-006,,,,Costa Sur,,,,Retirado
+BO-S-007,,,,Sierra Sur Occidental,,,,Retirado
+BO-S-008,,,,Sierra Sur Occidental,,,,Retirado
+BO-S-009,Tacna,Tacna,Tacna,Costa Sur,-18.03,-70.27,560,Activo
+BO-S-010,,,,Sierra Sur Oriental,,,,Retirado
+BO-S-011,Tacna,Tacna,Tacna,Costa Sur,-18.02,-70.25,562,Activo
+BO-S-012,Tacna,Tacna,Tacna,Costa Sur,-18.02,-70.26,535,Activo
+BO-S-013,,,,Costa Sur,,,,Retirado
+BO-S-014,,,,,,,,Retirado
+BO-S-015,,,,Sierra Sur Oriental,,,,Retirado
+BO-S-016,,,,Selva Sur,,,,Retirado
+BO-S-017,,,,Sierra Sur Occidental,,,,Retirado
+BO-S-018,,,,,,,,Retirado
+BO-S-019,Ica,Ica,Santiago,Costa Sur,-14.2,-75.72,378,Pendiente
+BO-S-020,,,,Costa Sur,,,,Retirado
+BO-S-021,,,,Sierra Sur Occidental,,,,Retirado
+BO-S-022,,,,Sierra Sur Occidental,,,,Retirado
+BO-S-023,,,,Sierra Sur Occidental,,,,Retirado
+BO-S-024,Moquegua,Mariscal Nieto,San Antonio,Sierra Sur Occidental,-17.2,-70.94,1426,Pendiente
+BO-S-025,,,,,,,,Pendiente
+BO-S-026,Moquegua,Ilo,Ilo,Costa Sur,-17.65,-71.32,220,Pendiente
+BO-S-027,,,,,,,,Pendiente
+BO-S-028,Ica,Ica,Ica,Costa Sur,-14.07,-75.72,390,Activo
+BO-S-029,Apurímac,Andahuaylas,Andahuaylas,Sierra Sur Oriental,-13.66,-73.39,2926,Activo
+BO-S-041,CUSCO,Urubamba,Urubamba,Sierra Sur Oriental,-13.29,-72.15,2905,Activo
